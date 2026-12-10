@@ -119,6 +119,9 @@ drop policy if exists solicitacoes_mestre_update on public.solicitacoes;
 create policy solicitacoes_mestre_update on public.solicitacoes for update to authenticated
   using (public.is_mestre()) with check (public.is_mestre());
 
+revoke all on function public.gasto_mes(smallint, date) from public, anon, authenticated;
+revoke all on function public.is_mestre() from public, anon;
+grant execute on function public.is_mestre() to authenticated;
 revoke all on function public.aprovar_solicitacao(uuid, date) from public, anon;
 revoke all on function public.criar_solicitacao(smallint, numeric, text, text, text) from public, anon;
 revoke all on function public.saldos_mes() from public, anon;

@@ -46,7 +46,7 @@ export function montarRecibo(s: DadosRecibo, mestreEmail: string): GraphMessage 
   return {
     subject: `Recibo de retirada – Caixinha ${s.caixinha} – ${valor}`,
     body: { contentType: "HTML", content },
-    toRecipients: [s.email, mestreEmail].map((address) => ({ emailAddress: { address } })),
+    toRecipients: [s.email, mestreEmail].filter((a) => a.trim()).map((address) => ({ emailAddress: { address } })),
     isReadReceiptRequested: true,
   };
 }

@@ -49,3 +49,8 @@ describe("enviarRecibo", () => {
     await expect(enviarRecibo(montarRecibo(sol, "m@x.com"), env, f)).rejects.toThrow(/401/);
   });
 });
+
+test("sem e-mail do mestre: envia só ao solicitante", () => {
+  const msg = montarRecibo(sol, "");
+  expect(msg.toRecipients.map((r) => r.emailAddress.address)).toEqual(["ana@x.com"]);
+});
