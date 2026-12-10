@@ -9,7 +9,8 @@ export const getSessao = cache(async (): Promise<Sessao> => {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
-  const { data } = await supabase.from("perfis").select("papel").eq("user_id", user.id).maybeSingle();
+  const { data, error } = await supabase.from("perfis").select("papel").eq("user_id", user.id).maybeSingle();
+  if (error) console.error("Erro ao ler perfil:", error.message);
   return { email: user.email ?? "", papel: (data?.papel as Papel) ?? null };
 });
 
