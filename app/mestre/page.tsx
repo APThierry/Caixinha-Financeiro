@@ -37,7 +37,7 @@ export default async function MestrePage() {
         <h1 className="titulo">Pedidos pendentes</h1>
         {!pend.data?.length && <p className="text-tinta-suave">Nenhum pedido aguardando aprovação.</p>}
         {(pend.data as Sol[] | null)?.map((s) => (
-          <div key={s.id} className="card space-y-3">
+          <div key={s.id} id={`pedido-${s.id}`} className="card scroll-mt-6 space-y-3 target:border-dinheiro target:ring-4 target:ring-dinheiro/15">
             <div className="flex flex-wrap justify-between gap-2">
               <div>
                 <div className="text-lg font-semibold">

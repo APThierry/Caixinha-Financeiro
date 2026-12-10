@@ -4,9 +4,10 @@ import { buscarPendentes } from "@/lib/pendentes";
 import { formatBRL } from "@/lib/caixinha";
 import { Nivel } from "@/components/Nivel";
 import { ListaPendentes } from "@/components/ListaPendentes";
+import { getPapel } from "@/lib/auth";
 
 export default async function Home() {
-  const [saldos, pendentes] = await Promise.all([buscarSaldos(), buscarPendentes()]);
+  const [saldos, pendentes, papel] = await Promise.all([buscarSaldos(), buscarPendentes(), getPapel()]);
   const mes = new Date().toLocaleDateString("pt-BR", { month: "long", timeZone: "America/Sao_Paulo" });
   return (
     <main className="space-y-10 px-6 py-8">
@@ -36,7 +37,7 @@ export default async function Home() {
 
       <section>
         <h2 className="mb-3 text-xl font-bold">Aguardando aprovação ({pendentes.length})</h2>
-        <ListaPendentes itens={pendentes} />
+        <ListaPendentes itens={pendentes} linkMestre={papel === "mestre"} />
       </section>
     </main>
   );
