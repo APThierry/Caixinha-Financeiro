@@ -14,7 +14,8 @@ export default async function AuditoriaPage({ searchParams }: PageProps<"/mestre
   await exigirMestre();
   const f = lerFiltros(await searchParams);
   const [linhas, saldos] = await Promise.all([buscarAuditoria(f), buscarSaldos()]);
-  const totalAprovado = linhas.filter((l) => l.status === "aprovada").reduce((a, l) => a + l.valor, 0);
+  const totalRetirado = linhas.filter((l) => l.status === "aprovada" && l.tipo === "retirada").reduce((a, l) => a + l.valor, 0);
+  const totalInserido = linhas.filter((l) => l.tipo === "insercao").reduce((a, l) => a + l.valor, 0);
   const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v) as [string, string][]).toString();
 
   return (
@@ -41,19 +42,27 @@ export default async function AuditoriaPage({ searchParams }: PageProps<"/mestre
             <option value="recusada">Recusada</option>
           </select>
         </label>
+        <label>
+          <span className="label">Tipo</span>
+          <select name="tipo" defaultValue={f.tipo ?? ""} className="input">
+            <option value="">Todos</option>
+            <option value="retirada">Retirada</option>
+            <option value="insercao">Inserção</option>
+          </select>
+        </label>
         <button className="btn">Filtrar</button>
         <a href={`/mestre/auditoria/csv${qs ? `?${qs}` : ""}`} className="btn-sec ml-auto">Exportar CSV</a>
       </form>
 
       <p className="text-sm text-tinta-suave">
-        {linhas.length} solicitação(ões) · total aprovado: <b>{formatBRL(totalAprovado)}</b>
+        {linhas.length} solicitação(ões) · retirado (aprovado): <b>{formatBRL(totalRetirado)}</b> · inserido: <b className="text-dinheiro">{formatBRL(totalInserido)}</b>
       </p>
 
       <div className="card overflow-x-auto !p-0">
         <table className="w-full text-sm">
           <thead className="bg-papel text-left text-tinta-suave">
             <tr>
-              {["Pedido", "Caixinha", "Valor", "Motivo", "Solicitante", "Status", "Data OK", "E-mail enviado", "Recebimento"].map((h) => (
+              {["Data", "Tipo", "Caixinha", "Valor", "Motivo", "Solicitante", "Status", "Data OK", "E-mail enviado", "Recebimento"].map((h) => (
                 <th key={h} className="px-3 py-2 font-medium">{h}</th>
               ))}
             </tr>
@@ -62,24 +71,31 @@ export default async function AuditoriaPage({ searchParams }: PageProps<"/mestre
             {linhas.map((l, i) => (
               <tr key={i} className="border-t border-linha align-top">
                 <td className="px-3 py-2 whitespace-nowrap">{dataHoraBR(l.created_at)}</td>
+                <td className="px-3 py-2">
+                  {l.tipo === "insercao" ? (
+                    <span className="font-semibold text-dinheiro">+ Inserção</span>
+                  ) : (
+                    <span className="text-tinta-suave">− Retirada</span>
+                  )}
+                </td>
                 <td className="px-3 py-2">{l.caixinha}</td>
                 <td className="px-3 py-2 whitespace-nowrap">{formatBRL(l.valor)}</td>
                 <td className="px-3 py-2 max-w-xs">{l.motivo}</td>
                 <td className="px-3 py-2">{l.solicitante_nome}<div className="text-tinta-suave">{l.solicitante_email}</div></td>
-                <td className="px-3 py-2"><span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${cor[l.status]}`}>{l.status}</span></td>
+                <td className="px-3 py-2">{l.tipo === "insercao" ? null : <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${cor[l.status]}`}>{l.status}</span>}</td>
                 <td className="px-3 py-2 whitespace-nowrap">{dataBR(l.data_ok)}</td>
                 <td className="px-3 py-2 whitespace-nowrap">{dataHoraBR(l.email_enviado_em)}</td>
                 <td className="px-3 py-2 whitespace-nowrap">
                   {l.confirmado_em ? (
                     <span className="text-dinheiro">Confirmado {dataHoraBR(l.confirmado_em)}</span>
-                  ) : l.status === "aprovada" ? (
+                  ) : l.status === "aprovada" && l.tipo === "retirada" ? (
                     <span className="text-espera">Aguardando</span>
                   ) : null}
                 </td>
               </tr>
             ))}
             {!linhas.length && (
-              <tr><td colSpan={9} className="px-3 py-6 text-center text-tinta-suave">Nenhuma solicitação encontrada.</td></tr>
+              <tr><td colSpan={10} className="px-3 py-6 text-center text-tinta-suave">Nenhuma solicitação encontrada.</td></tr>
             )}
           </tbody>
         </table>

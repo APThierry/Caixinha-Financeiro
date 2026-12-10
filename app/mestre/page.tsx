@@ -18,7 +18,7 @@ export default async function MestrePage() {
   const [saldos, pend, semEmail] = await Promise.all([
     buscarSaldos(),
     supabase.from("solicitacoes").select("*").eq("status", "pendente").order("created_at"),
-    supabase.from("solicitacoes").select("*").eq("status", "aprovada").is("email_enviado_em", null).order("aprovado_em"),
+    supabase.from("solicitacoes").select("*").eq("status", "aprovada").eq("tipo", "retirada").is("email_enviado_em", null).order("aprovado_em"),
   ]);
   const nome = new Map(saldos.map((s) => [s.caixinha_id, s]));
 

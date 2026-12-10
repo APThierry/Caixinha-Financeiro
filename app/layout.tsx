@@ -21,6 +21,7 @@ async function Cabecalho() {
           {s.papel === "mestre" && (
             <>
               <Link href="/mestre" className="text-sm text-white/80 hover:text-white">Aprovar pedidos</Link>
+              <Link href="/mestre/inserir" className="text-sm text-white/80 hover:text-white">Inserir valor</Link>
               <Link href="/mestre/auditoria" className="text-sm text-white/80 hover:text-white">Auditoria</Link>
               <Link href="/mestre/senha" className="text-sm text-white/80 hover:text-white">Trocar senha</Link>
             </>

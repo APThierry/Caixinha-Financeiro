@@ -29,10 +29,13 @@ export default async function Home() {
               </div>
               <div>
                 <div className="text-4xl font-extrabold tracking-tight">{formatBRL(s.disponivel)}</div>
-                <div className="text-sm text-tinta-suave">disponível de {formatBRL(s.valor_mensal)}</div>
+                <div className="text-sm text-tinta-suave">
+                  disponível de {formatBRL(s.valor_mensal + s.entradas_mes)}
+                  {s.entradas_mes > 0 && <span className="font-semibold text-dinheiro"> (+ {formatBRL(s.entradas_mes)} inserido)</span>}
+                </div>
                 <ValorPendente valor={reservado.get(s.nome) ?? 0} className="mt-1" />
               </div>
-              <Nivel disponivel={s.disponivel} total={s.valor_mensal} pendente={reservado.get(s.nome) ?? 0} />
+              <Nivel disponivel={s.disponivel} total={s.valor_mensal + s.entradas_mes} pendente={reservado.get(s.nome) ?? 0} />
             </Link>
           ))}
         </div>

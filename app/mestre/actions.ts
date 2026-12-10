@@ -60,6 +60,7 @@ export async function reenviarRecibo(_: Resultado | null, form: FormData): Promi
     .select("*")
     .eq("id", String(form.get("id")))
     .eq("status", "aprovada")
+    .eq("tipo", "retirada")
     .maybeSingle();
   if (!data) return { ok: false, msg: "Pedido não encontrado" };
   const ok = await enviarReciboDaLinha(data as Linha, await deps());

@@ -44,3 +44,16 @@ export function mesmoMes(dataOk: string, hoje: Date): boolean {
   const [ano, mes] = dataOk.split("-").map(Number);
   return ano === hoje.getFullYear() && mes === hoje.getMonth() + 1;
 }
+
+export function dataValida(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}
+
+/** Inserção pelo mestre: mesmas regras de campos, sem limite de saldo; data (YYYY-MM-DD) até hoje. */
+export function validarInsercao(d: DadosSolicitacao, data: string, hoje: string): ResultadoValidacao {
+  if (!dataValida(data)) return { ok: false, erro: "Informe a data da inserção" };
+  if (data > hoje) return { ok: false, erro: "A data da inserção não pode ser futura" };
+  return validarSolicitacao(d, Number.POSITIVE_INFINITY);
+}

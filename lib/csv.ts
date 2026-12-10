@@ -1,5 +1,6 @@
 export type LinhaAuditoria = {
   created_at: string;
+  tipo: string;
   caixinha: string;
   valor: number;
   motivo: string;
@@ -23,10 +24,11 @@ export const dataBR = (d: string | null) => (d ? d.split("-").reverse().join("/"
 const campo = (v: string) => (/[;"\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 
 export function paraCSV(linhas: LinhaAuditoria[]): string {
-  const cab = ["Data pedido", "Caixinha", "Valor", "Motivo", "Solicitante", "E-mail", "Status", "Data OK", "E-mail enviado", "Recebimento confirmado"];
+  const cab = ["Data pedido", "Tipo", "Caixinha", "Valor", "Motivo", "Solicitante", "E-mail", "Status", "Data OK", "E-mail enviado", "Recebimento confirmado"];
   const corpo = linhas.map((l) =>
     [
       dataHoraBR(l.created_at),
+      l.tipo === "insercao" ? "Inserção" : "Retirada",
       l.caixinha,
       Number(l.valor).toFixed(2).replace(".", ","),
       l.motivo,

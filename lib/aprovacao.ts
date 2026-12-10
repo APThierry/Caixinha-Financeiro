@@ -1,4 +1,7 @@
 import { montarRecibo, type GraphMessage } from "./graph";
+import { dataValida } from "./caixinha";
+
+export { dataValida };
 
 export type Linha = {
   id: string;
@@ -21,12 +24,6 @@ export type DepsAprovacao = {
 };
 
 export type Resultado = { ok: boolean; msg: string };
-
-export function dataValida(s: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
-  const d = new Date(`${s}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
-}
 
 export async function enviarReciboDaLinha(l: Linha, deps: Omit<DepsAprovacao, "aprovar">): Promise<boolean> {
   try {

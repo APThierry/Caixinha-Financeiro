@@ -25,9 +25,10 @@ export default async function CaixinhaPage({ params }: PageProps<"/caixinha/[id]
               <div className="mt-1 text-sm font-semibold text-[#f3d9a4]">(− {formatBRL(reservado)} aguardando aprovação)</div>
             )}
           </div>
-          <Nivel disponivel={saldo.disponivel} total={saldo.valor_mensal} pendente={reservado} />
+          <Nivel disponivel={saldo.disponivel} total={saldo.valor_mensal + saldo.entradas_mes} pendente={reservado} />
           <div className="text-sm text-white/70">
-            Já retirado: {formatBRL(saldo.gasto_mes)} de {formatBRL(saldo.valor_mensal)}
+            Já retirado: {formatBRL(saldo.gasto_mes)} de {formatBRL(saldo.valor_mensal + saldo.entradas_mes)}
+            {saldo.entradas_mes > 0 && <> (inclui {formatBRL(saldo.entradas_mes)} inserido)</>}
           </div>
         </div>
       </div>
