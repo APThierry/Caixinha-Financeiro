@@ -52,7 +52,12 @@ export default async function MestrePage() {
               </div>
             </div>
             <p className="rounded bg-papel p-3 text-sm">{s.motivo}</p>
-            <AprovarRecusar id={s.id} aprovar={aprovar} recusar={recusar} />
+            <AprovarRecusar
+              id={s.id}
+              resumo={`${s.solicitante_nome} — ${formatBRL(Number(s.valor))} da caixinha ${nome.get(s.caixinha_id)?.nome ?? ""}`}
+              aprovar={aprovar}
+              recusar={recusar}
+            />
           </div>
         ))}
       </section>
