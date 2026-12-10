@@ -6,7 +6,7 @@ Stack: Next.js 16 (Vercel) + Supabase (Auth + Postgres com RLS).
 
 ## 1. Banco (Supabase)
 
-1. No painel do Supabase → **SQL Editor**, rode em ordem `0001_init.sql`, `0002_pendentes.sql` e `0003_grants.sql` (pasta `supabase/migrations`).
+1. No painel do Supabase → **SQL Editor**, rode em ordem `0001_init.sql`, `0002_pendentes.sql`, `0003_grants.sql` e `0004_confirmacao.sql` (pasta `supabase/migrations`).
 2. **Authentication → Users → Add user**: crie 2 usuários com senha (ex.: `mestre@empresa.com` e `colaboradores@empresa.com`), marcando *Auto Confirm*.
 3. No SQL Editor, rode (trocando os e-mails):
    ```sql
@@ -30,6 +30,7 @@ Copie `.env.example` para `.env.local` (local) e cadastre as mesmas na Vercel (S
 | `AZURE_TENANT_ID` / `AZURE_CLIENT_ID` / `AZURE_CLIENT_SECRET` | App Registration |
 | `MAIL_SENDER` | caixa que envia os recibos |
 | `MESTRE_EMAIL` | e-mail do Mestre que recebe cópia do recibo |
+| `APP_URL` | (opcional) endereço do site usado no link de confirmação; na Vercel é detectado sozinho |
 
 ## 4. Rodar
 

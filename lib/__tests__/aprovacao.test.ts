@@ -17,7 +17,7 @@ const deps = (over = {}) => ({
 test("aprova, envia e marca", async () => {
   const d = deps();
   expect(await processarAprovacao("1", "2026-12-10", d)).toEqual({ ok: true, msg: "Aprovado e recibo enviado" });
-  expect(d.enviar).toHaveBeenCalledOnce();
+  expect(d.enviar).toHaveBeenCalledTimes(2);
   expect(d.marcarEnviado).toHaveBeenCalledWith("1");
 });
 
@@ -47,4 +47,20 @@ test("saldo insuficiente", async () => {
   expect(await processarAprovacao("1", "2026-12-10", d)).toEqual({
     ok: false, msg: "Saldo insuficiente na caixinha para o mês da data do OK",
   });
+});
+
+test("link de confirmação usa o token da linha", async () => {
+  const d = deps({ aprovar: vi.fn().mockResolvedValue({ linha: { ...linha, confirm_token: "tok-9" } }), appUrl: "https://app.test" });
+  await processarAprovacao("1", "2026-12-10", d);
+  expect(d.enviar.mock.calls[0][0].body.content).toContain('href="https://app.test/confirmar/tok-9"');
+});
+
+test("mestre recebe cópia sem botão; solicitante recebe com botão", async () => {
+  const d = deps({ aprovar: vi.fn().mockResolvedValue({ linha: { ...linha, confirm_token: "tok-9" } }), appUrl: "https://app.test" });
+  await processarAprovacao("1", "2026-12-10", d);
+  const [sol, mestre] = d.enviar.mock.calls.map((c) => c[0]);
+  expect(sol.toRecipients.map((r: { emailAddress: { address: string } }) => r.emailAddress.address)).toEqual(["ana@x.com"]);
+  expect(sol.body.content).toContain("/confirmar/tok-9");
+  expect(mestre.toRecipients.map((r: { emailAddress: { address: string } }) => r.emailAddress.address)).toEqual(["m@x.com"]);
+  expect(mestre.body.content).not.toContain("/confirmar/");
 });

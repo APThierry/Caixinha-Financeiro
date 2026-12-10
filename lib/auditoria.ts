@@ -26,7 +26,7 @@ export async function buscarAuditoria(f: Filtros): Promise<LinhaAuditoria[]> {
   const supabase = await createClient();
   let q = supabase
     .from("solicitacoes")
-    .select("created_at, valor, motivo, solicitante_nome, solicitante_email, status, data_ok, email_enviado_em, caixinhas(nome)")
+    .select("created_at, valor, motivo, solicitante_nome, solicitante_email, status, data_ok, email_enviado_em, confirmado_em, caixinhas(nome)")
     .order("created_at", { ascending: false });
   if (f.caixinha) q = q.eq("caixinha_id", Number(f.caixinha));
   if (f.status) q = q.eq("status", f.status);

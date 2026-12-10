@@ -8,6 +8,7 @@ export type DadosRecibo = {
   nome: string;
   email: string;
   dataOk: string; // YYYY-MM-DD
+  linkConfirmacao?: string;
 };
 
 export type GraphMessage = {
@@ -41,7 +42,8 @@ export function montarRecibo(s: DadosRecibo, mestreEmail: string): GraphMessage 
     ${linha("Data do OK", dataBR(s.dataOk))}
     ${linha("Nº do pedido", esc(s.id))}
   </table>
-  <p style="margin-top:16px">Ao abrir este e-mail, confirme o aviso de leitura para registrar o recebimento do valor.</p>
+  ${s.linkConfirmacao ? `<p style="margin:20px 0 8px">Para registrar que você recebeu o valor, clique no botão:</p>
+  <p><a href="${esc(s.linkConfirmacao)}" style="display:inline-block;background:#377502;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:10px">Confirmo que recebi ${valor}</a></p>` : ""}
 </div>`;
   return {
     subject: `Recibo de retirada – Caixinha ${s.caixinha} – ${valor}`,

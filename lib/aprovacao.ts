@@ -8,6 +8,7 @@ export type Linha = {
   solicitante_nome: string;
   solicitante_email: string;
   data_ok: string;
+  confirm_token?: string;
 };
 
 export type DepsAprovacao = {
@@ -16,6 +17,7 @@ export type DepsAprovacao = {
   enviar: (msg: GraphMessage) => Promise<void>;
   marcarEnviado: (id: string) => Promise<void>;
   mestreEmail: string;
+  appUrl?: string;
 };
 
 export type Resultado = { ok: boolean; msg: string };
@@ -29,12 +31,14 @@ export function dataValida(s: string): boolean {
 export async function enviarReciboDaLinha(l: Linha, deps: Omit<DepsAprovacao, "aprovar">): Promise<boolean> {
   try {
     const caixinha = await deps.nomeCaixinha(l.caixinha_id);
-    await deps.enviar(
-      montarRecibo(
-        { id: l.id, caixinha, valor: Number(l.valor), motivo: l.motivo, nome: l.solicitante_nome, email: l.solicitante_email, dataOk: l.data_ok },
-        deps.mestreEmail,
-      ),
-    );
+    const dados = { id: l.id, caixinha, valor: Number(l.valor), motivo: l.motivo, nome: l.solicitante_nome, email: l.solicitante_email, dataOk: l.data_ok };
+    const link = l.confirm_token && deps.appUrl ? `${deps.appUrl}/confirmar/${l.confirm_token}` : undefined;
+    // Solicitante: recibo com botão de confirmação. Mestre: cópia sem botão.
+    await deps.enviar(montarRecibo({ ...dados, linkConfirmacao: link }, ""));
+    if (deps.mestreEmail.trim()) {
+      const copia = montarRecibo(dados, "");
+      await deps.enviar({ ...copia, subject: `Cópia: ${copia.subject}`, toRecipients: [{ emailAddress: { address: deps.mestreEmail } }] });
+    }
     await deps.marcarEnviado(l.id);
     return true;
   } catch (e) {

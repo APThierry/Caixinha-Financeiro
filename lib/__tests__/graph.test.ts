@@ -54,3 +54,9 @@ test("sem e-mail do mestre: envia só ao solicitante", () => {
   const msg = montarRecibo(sol, "");
   expect(msg.toRecipients.map((r) => r.emailAddress.address)).toEqual(["ana@x.com"]);
 });
+
+test("botão de confirmação de recebimento", () => {
+  const msg = montarRecibo({ ...sol, linkConfirmacao: "https://app.test/confirmar/tok-1" }, "m@x.com");
+  expect(msg.body.content).toContain('href="https://app.test/confirmar/tok-1"');
+  expect(msg.body.content).toContain("Confirmo que recebi R$ 1.234,50");
+});

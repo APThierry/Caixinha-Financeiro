@@ -23,6 +23,9 @@ async function deps(): Promise<DepsAprovacao> {
       if (error) throw new Error(error.message);
     },
     mestreEmail: process.env.MESTRE_EMAIL ?? "",
+    appUrl:
+      process.env.APP_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   };
 }
 
