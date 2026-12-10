@@ -6,7 +6,7 @@ Stack: Next.js 16 (Vercel) + Supabase (Auth + Postgres com RLS).
 
 ## 1. Banco (Supabase)
 
-1. No painel do Supabase → **SQL Editor**, rode em ordem `0001_init.sql`, `0002_pendentes.sql`, `0003_grants.sql`, `0004_confirmacao.sql` e `0005_insercoes.sql` (pasta `supabase/migrations`).
+1. No painel do Supabase → **SQL Editor**, rode em ordem `0001_init.sql`, `0002_pendentes.sql`, `0003_grants.sql`, `0004_confirmacao.sql`, `0005_insercoes.sql` e `0006_valor_mensal.sql` (pasta `supabase/migrations`).
 2. **Authentication → Users → Add user**: crie 2 usuários com senha (ex.: `mestre@empresa.com` e `colaboradores@empresa.com`), marcando *Auto Confirm*.
 3. No SQL Editor, rode (trocando os e-mails):
    ```sql

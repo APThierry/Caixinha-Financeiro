@@ -15,7 +15,7 @@ export default async function Home() {
     <main className="space-y-10 px-6 py-8">
       <section>
         <h1 className="titulo">De qual caixinha você vai retirar?</h1>
-        <p className="mt-1 text-tinta-suave">Saldo de {mes}. Cada caixinha recebe {formatBRL(300)} no início do mês.</p>
+        <p className="mt-1 text-tinta-suave">Saldo de {mes}.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {saldos.map((s) => (
             <Link

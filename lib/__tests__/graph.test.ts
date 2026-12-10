@@ -60,3 +60,14 @@ test("botão de confirmação de recebimento", () => {
   expect(msg.body.content).toContain('href="https://app.test/confirmar/tok-1"');
   expect(msg.body.content).toContain("Confirmo que recebi R$ 1.234,50");
 });
+
+test("comprovante de inserção", async () => {
+  const { montarComprovanteInsercao } = await import("@/lib/graph");
+  const msg = montarComprovanteInsercao({ ...sol, valor: 100 });
+  expect(msg.subject).toBe("Comprovante de inserção – Caixinha FPP – R$ 100,00");
+  expect(msg.toRecipients.map((r) => r.emailAddress.address)).toEqual(["ana@x.com"]);
+  expect(msg.body.content).toContain("Inserido por");
+  expect(msg.body.content).toContain("10/12/2026");
+  expect(msg.body.content).toContain("&lt;script&gt;");
+  expect(msg.body.content).not.toContain("/confirmar/");
+});

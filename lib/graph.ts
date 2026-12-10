@@ -53,6 +53,31 @@ export function montarRecibo(s: DadosRecibo, mestreEmail: string): GraphMessage 
   };
 }
 
+export function montarComprovanteInsercao(s: DadosRecibo): GraphMessage {
+  const valor = formatBRL(s.valor);
+  const linha = (k: string, v: string) =>
+    `<tr><td style="padding:6px 12px;color:#555">${k}</td><td style="padding:6px 12px"><b>${v}</b></td></tr>`;
+  const content = `
+<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#222">
+  <h2 style="margin:0 0 12px">Comprovante de inserção</h2>
+  <p>O valor abaixo foi <b>inserido</b> na caixinha.</p>
+  <table style="border-collapse:collapse;border:1px solid #ddd">
+    ${linha("Caixinha", esc(s.caixinha))}
+    ${linha("Valor inserido", valor)}
+    ${linha("Motivo", esc(s.motivo))}
+    ${linha("Inserido por", esc(s.nome))}
+    ${linha("Data da inserção", dataBR(s.dataOk))}
+    ${linha("Nº do registro", esc(s.id))}
+  </table>
+</div>`;
+  return {
+    subject: `Comprovante de inserção – Caixinha ${s.caixinha} – ${valor}`,
+    body: { contentType: "HTML", content },
+    toRecipients: [{ emailAddress: { address: s.email } }],
+    isReadReceiptRequested: false,
+  };
+}
+
 export function graphConfigFromEnv(): GraphConfig {
   const { AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, MAIL_SENDER } = process.env;
   if (!AZURE_TENANT_ID || !AZURE_CLIENT_ID || !AZURE_CLIENT_SECRET || !MAIL_SENDER) {
