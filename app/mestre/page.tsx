@@ -23,19 +23,19 @@ export default async function MestrePage() {
   const nome = new Map(saldos.map((s) => [s.caixinha_id, s]));
 
   return (
-    <main className="space-y-6 p-6">
+    <main className="space-y-8 px-6 py-8">
       <div className="grid gap-3 sm:grid-cols-4">
         {saldos.map((s) => (
           <div key={s.caixinha_id} className="card !p-4">
-            <div className="text-sm text-slate-500">{s.nome}</div>
-            <div className="text-xl font-bold text-emerald-700">{formatBRL(s.disponivel)}</div>
+            <div className="text-sm text-tinta-suave">{s.nome}</div>
+            <div className="text-xl font-bold text-dinheiro">{formatBRL(s.disponivel)}</div>
           </div>
         ))}
       </div>
 
       <section className="space-y-3">
-        <h1 className="text-2xl font-semibold">Pedidos pendentes</h1>
-        {!pend.data?.length && <p className="text-slate-500">Nenhum pedido aguardando aprovação.</p>}
+        <h1 className="titulo">Pedidos pendentes</h1>
+        {!pend.data?.length && <p className="text-tinta-suave">Nenhum pedido aguardando aprovação.</p>}
         {(pend.data as Sol[] | null)?.map((s) => (
           <div key={s.id} className="card space-y-3">
             <div className="flex flex-wrap justify-between gap-2">
@@ -43,15 +43,15 @@ export default async function MestrePage() {
                 <div className="text-lg font-semibold">
                   {nome.get(s.caixinha_id)?.nome} — {formatBRL(Number(s.valor))}
                 </div>
-                <div className="text-sm text-slate-600">
+                <div className="text-sm text-tinta-suave">
                   {s.solicitante_nome} ({s.solicitante_email}) · pedido em {dataHora(s.created_at)}
                 </div>
               </div>
-              <div className="text-sm text-slate-500">
+              <div className="text-sm text-tinta-suave">
                 Saldo atual: {formatBRL(nome.get(s.caixinha_id)?.disponivel ?? 0)}
               </div>
             </div>
-            <p className="rounded bg-slate-50 p-3 text-sm">{s.motivo}</p>
+            <p className="rounded bg-papel p-3 text-sm">{s.motivo}</p>
             <AprovarRecusar id={s.id} aprovar={aprovar} recusar={recusar} />
           </div>
         ))}
@@ -59,7 +59,7 @@ export default async function MestrePage() {
 
       {!!semEmail.data?.length && (
         <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-amber-700">Aprovados com recibo não enviado</h2>
+          <h2 className="text-lg font-semibold text-espera">Aprovados com recibo não enviado</h2>
           {(semEmail.data as Sol[]).map((s) => (
             <div key={s.id} className="card flex flex-wrap items-center justify-between gap-2 !p-4">
               <span>

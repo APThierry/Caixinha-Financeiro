@@ -1,5 +1,6 @@
 "use client";
 import { useActionState } from "react";
+import Link from "next/link";
 import { criarSolicitacao, type Estado } from "./actions";
 
 export function FormPedido({ caixinhaId, nome }: { caixinhaId: number; nome: string }) {
@@ -7,8 +8,8 @@ export function FormPedido({ caixinhaId, nome }: { caixinhaId: number; nome: str
   if (estado?.ok) {
     return (
       <div className="space-y-4">
-        <p className="ok">Pedido enviado! Aguardando aprovação do responsável.</p>
-        <a href={`/caixinha/${caixinhaId}`} className="btn-sec inline-block">Fazer outro pedido</a>
+        <p className="ok">Pedido enviado. Ele aparece em Aguardando aprovação até o responsável aprovar.</p>
+        <div className="flex gap-3"><a href={`/caixinha/${caixinhaId}`} className="btn-sec">Fazer outro pedido</a><Link href="/" className="btn">Ver pedidos aguardando</Link></div>
       </div>
     );
   }
@@ -17,7 +18,7 @@ export function FormPedido({ caixinhaId, nome }: { caixinhaId: number; nome: str
       <input type="hidden" name="caixinhaId" value={caixinhaId} />
       <label className="block">
         <span className="label">Caixinha</span>
-        <input value={nome} readOnly className="input bg-slate-100" />
+        <input value={nome} readOnly className="input bg-papel" />
       </label>
       <label className="block">
         <span className="label">Valor a retirar (R$)</span>

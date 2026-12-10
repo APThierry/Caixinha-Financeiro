@@ -1,41 +1,61 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Manrope } from "next/font/google";
 import "./globals.css";
-import { getPapel } from "@/lib/auth";
+import { getSessao } from "@/lib/auth";
 import { sair } from "./login/actions";
+
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 
 export const metadata: Metadata = { title: "Caixinha Financeiro" };
 
 async function Cabecalho() {
-  const papel = await getPapel();
-  if (!papel) return null;
+  const s = await getSessao();
+  if (!s) return null;
   return (
-    <header className="border-b bg-white">
-      <nav className="mx-auto flex max-w-5xl items-center gap-4 p-4 text-sm">
-        <Link href="/" className="font-semibold">Caixinha Financeiro</Link>
-        {papel === "mestre" && (
-          <>
-            <Link href="/mestre" className="hover:underline">Aprovações</Link>
-            <Link href="/mestre/auditoria" className="hover:underline">Auditoria</Link>
-          </>
-        )}
-        <span className="ml-auto text-slate-500">{papel === "mestre" ? "Mestre" : "Colaborador"}</span>
-        <form action={sair}><button className="text-slate-600 hover:underline">Sair</button></form>
-      </nav>
-    </header>
+    <>
+      <header className="bg-tinta text-white">
+        <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4">
+          <Link href="/" className="text-lg font-extrabold tracking-tight">Caixinha</Link>
+          <Link href="/" className="text-sm text-white/80 hover:text-white">Caixinhas</Link>
+          {s.papel === "mestre" && (
+            <>
+              <Link href="/mestre" className="text-sm text-white/80 hover:text-white">Aprovar pedidos</Link>
+              <Link href="/mestre/auditoria" className="text-sm text-white/80 hover:text-white">Auditoria</Link>
+            </>
+          )}
+          <div className="ml-auto flex items-center gap-3">
+            <span className="hidden text-sm text-white/70 sm:inline">
+              {s.papel === "mestre" ? "Mestre" : s.papel === "colaborador" ? "Colaborador" : "Sem papel"} ({s.email})
+            </span>
+            <form action={sair}>
+              <button className="rounded-lg border border-white/30 px-3 py-1.5 text-sm font-semibold hover:bg-white/10">Sair</button>
+            </form>
+          </div>
+        </nav>
+      </header>
+      {!s.papel && (
+        <div className="mx-auto mt-4 w-full max-w-5xl px-6">
+          <p className="aviso">
+            Este usuário ainda não tem papel definido (mestre ou colaborador). Sem isso, os pedidos para aprovar não aparecem.
+            Cadastre o papel na tabela <b>perfis</b> do Supabase (veja o README).
+          </p>
+        </div>
+      )}
+    </>
   );
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        <Suspense fallback={<div className="h-[53px] border-b bg-white" />}>
+    <html lang="pt-BR" className={`${manrope.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-papel text-tinta">
+        <Suspense fallback={<div className="h-[60px] bg-tinta" />}>
           <Cabecalho />
         </Suspense>
         <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col">
-          <Suspense fallback={<p className="p-6 text-slate-500">Carregando...</p>}>{children}</Suspense>
+          <Suspense fallback={<p className="p-6 text-tinta-suave">Carregando...</p>}>{children}</Suspense>
         </div>
       </body>
     </html>

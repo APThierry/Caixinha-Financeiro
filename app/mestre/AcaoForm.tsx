@@ -18,7 +18,7 @@ export function AprovarRecusar({ id, aprovar, recusar }: { id: string; aprovar: 
             <span className="label">Data do OK</span>
             <input type="date" name="dataOk" required defaultValue={hoje} className="input" />
           </label>
-          <button disabled={pA || pR} className="btn">{pA ? "Aprovando..." : "Aprovar"}</button>
+          <button disabled={pA || pR} className="btn-verde">{pA ? "Aprovando..." : "Aprovar"}</button>
         </form>
         <form action={actR}>
           <input type="hidden" name="id" value={id} />
@@ -36,7 +36,7 @@ export function Reenviar({ id, acao }: { id: string; acao: Acao }) {
     <form action={act} className="flex items-center gap-2">
       <input type="hidden" name="id" value={id} />
       <button disabled={p} className="btn-sec">{p ? "Enviando..." : "Reenviar recibo"}</button>
-      {r && <span className={r.ok ? "text-emerald-700 text-sm" : "text-red-700 text-sm"}>{r.msg}</span>}
+      {r && <span className={r.ok ? "text-dinheiro text-sm" : "text-recusa text-sm"}>{r.msg}</span>}
     </form>
   );
 }

@@ -1,22 +1,43 @@
 import Link from "next/link";
 import { buscarSaldos } from "@/lib/saldos";
+import { buscarPendentes } from "@/lib/pendentes";
 import { formatBRL } from "@/lib/caixinha";
+import { Nivel } from "@/components/Nivel";
+import { ListaPendentes } from "@/components/ListaPendentes";
 
 export default async function Home() {
-  const saldos = await buscarSaldos();
+  const [saldos, pendentes] = await Promise.all([buscarSaldos(), buscarPendentes()]);
+  const mes = new Date().toLocaleDateString("pt-BR", { month: "long", timeZone: "America/Sao_Paulo" });
   return (
-    <main className="p-6">
-      <h1 className="mb-1 text-2xl font-semibold">Escolha a caixinha</h1>
-      <p className="mb-6 text-slate-600">Saldo disponível no mês atual.</p>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {saldos.map((s) => (
-          <Link key={s.caixinha_id} href={`/caixinha/${s.caixinha_id}`} className="card transition hover:border-emerald-600">
-            <div className="text-lg font-semibold">{s.nome}</div>
-            <div className="mt-2 text-3xl font-bold text-emerald-700">{formatBRL(s.disponivel)}</div>
-            <div className="mt-1 text-sm text-slate-500">de {formatBRL(s.valor_mensal)} no mês</div>
-          </Link>
-        ))}
-      </div>
+    <main className="space-y-10 px-6 py-8">
+      <section>
+        <h1 className="titulo">De qual caixinha você vai retirar?</h1>
+        <p className="mt-1 text-tinta-suave">Saldo de {mes}. Cada caixinha recebe {formatBRL(300)} no início do mês.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {saldos.map((s) => (
+            <Link
+              key={s.caixinha_id}
+              href={`/caixinha/${s.caixinha_id}`}
+              className="card group flex flex-col gap-4 transition hover:border-tinta focus-visible:ring-4 focus-visible:ring-tinta/15"
+            >
+              <div className="flex items-baseline justify-between">
+                <span className="text-xl font-bold">{s.nome}</span>
+                <span className="text-sm text-tinta-suave group-hover:text-tinta">Pedir retirada</span>
+              </div>
+              <div>
+                <div className="text-4xl font-extrabold tracking-tight">{formatBRL(s.disponivel)}</div>
+                <div className="text-sm text-tinta-suave">disponível de {formatBRL(s.valor_mensal)}</div>
+              </div>
+              <Nivel disponivel={s.disponivel} total={s.valor_mensal} />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-3 text-xl font-bold">Aguardando aprovação ({pendentes.length})</h2>
+        <ListaPendentes itens={pendentes} />
+      </section>
     </main>
   );
 }

@@ -1,11 +1,35 @@
 @import "tailwindcss";
 
+@theme {
+  --color-tinta: #1e2a44;
+  --color-tinta-suave: #4a5672;
+  --color-papel: #f4f6f9;
+  --color-linha: #dde2ea;
+  --color-dinheiro: #2f7d5b;
+  --color-dinheiro-claro: #e3f1ea;
+  --color-espera: #b7791f;
+  --color-espera-claro: #fbf0dc;
+  --color-recusa: #b4474b;
+  --color-recusa-claro: #f8e5e5;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+body { font-feature-settings: "tnum" 1; }
+
 @layer components {
-  .card { @apply rounded-xl border border-slate-200 bg-white p-6 shadow-sm; }
-  .label { @apply mb-1 block text-sm font-medium text-slate-600; }
-  .input { @apply w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100; }
-  .btn { @apply rounded-lg bg-emerald-700 px-4 py-2 font-medium text-white hover:bg-emerald-800 disabled:opacity-50; }
-  .btn-sec { @apply rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50; }
-  .erro { @apply rounded-lg bg-red-50 p-3 text-sm text-red-700; }
-  .ok { @apply rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800; }
+  .card { @apply rounded-2xl border border-linha bg-white p-6; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-tinta-suave; }
+  .input { @apply w-full rounded-xl border border-linha bg-white px-3.5 py-2.5 text-tinta outline-none transition focus:border-tinta focus:ring-4 focus:ring-tinta/10; }
+  .btn { @apply inline-flex items-center justify-center rounded-xl bg-tinta px-5 py-2.5 font-semibold text-white transition hover:bg-tinta/90 focus-visible:ring-4 focus-visible:ring-tinta/25 disabled:opacity-50; }
+  .btn-verde { @apply inline-flex items-center justify-center rounded-xl bg-dinheiro px-5 py-2.5 font-semibold text-white transition hover:bg-dinheiro/90 focus-visible:ring-4 focus-visible:ring-dinheiro/25 disabled:opacity-50; }
+  .btn-sec { @apply inline-flex items-center justify-center rounded-xl border border-linha bg-white px-5 py-2.5 font-semibold text-tinta transition hover:bg-papel focus-visible:ring-4 focus-visible:ring-tinta/15 disabled:opacity-50; }
+  .erro { @apply rounded-xl bg-recusa-claro px-4 py-3 text-sm font-medium text-recusa; }
+  .ok { @apply rounded-xl bg-dinheiro-claro px-4 py-3 text-sm font-medium text-dinheiro; }
+  .aviso { @apply rounded-xl bg-espera-claro px-4 py-3 text-sm text-espera; }
+  .titulo { @apply text-3xl font-extrabold tracking-tight text-tinta; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nivel { animation: encher 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: left; }
+  @keyframes encher { from { transform: scaleX(0); } }
 }
