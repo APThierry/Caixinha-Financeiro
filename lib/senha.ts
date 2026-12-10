@@ -1,0 +1,8 @@
+/** Retorna a mensagem de erro, ou null se a troca de senha é válida. */
+export function validarNovaSenha(atual: string, nova: string, confirmacao: string): string | null {
+  if (!atual) return "Informe a senha atual";
+  if (nova.length < 8) return "A nova senha precisa ter pelo menos 8 caracteres";
+  if (nova !== confirmacao) return "A confirmação não é igual à nova senha";
+  if (nova === atual) return "A nova senha precisa ser diferente da atual";
+  return null;
+}
