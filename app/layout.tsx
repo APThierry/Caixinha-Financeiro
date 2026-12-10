@@ -17,8 +17,7 @@ async function Cabecalho() {
     <>
       <header className="border-b-4 border-salvia bg-tinta text-white">
         <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4">
-          <Link href="/" className="text-lg font-extrabold tracking-tight">Caixinha</Link>
-          <Link href="/" className="text-sm text-white/80 hover:text-white">Caixinhas</Link>
+          <Link href="/" className="text-lg font-extrabold tracking-tight">Caixinha Monte Carmo</Link>
           {s.papel === "mestre" && (
             <>
               <Link href="/mestre" className="text-sm text-white/80 hover:text-white">Aprovar pedidos</Link>
