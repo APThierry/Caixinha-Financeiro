@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Caixinha Financeiro
 
-## Getting Started
+Controle de retiradas de 4 caixinhas (FPP, CEV, Condomínio, Empreendedor — R$ 300/mês cada) com aprovação do Mestre, recibo por e-mail (Outlook / Microsoft Graph, com aviso de leitura) e auditoria.
 
-First, run the development server:
+Stack: Next.js 16 (Vercel) + Supabase (Auth + Postgres com RLS).
+
+## 1. Banco (Supabase)
+
+1. No painel do Supabase → **SQL Editor**, cole e rode `supabase/migrations/0001_init.sql`.
+2. **Authentication → Users → Add user**: crie 2 usuários com senha (ex.: `mestre@empresa.com` e `colaboradores@empresa.com`), marcando *Auto Confirm*.
+3. No SQL Editor, rode (trocando os e-mails):
+   ```sql
+   insert into public.perfis (user_id, papel) select id, 'mestre' from auth.users where email = 'mestre@empresa.com';
+   insert into public.perfis (user_id, papel) select id, 'colaborador' from auth.users where email = 'colaboradores@empresa.com';
+   ```
+4. Em **Authentication → Providers → Email**, desative cadastro público (*Allow new users to sign up*).
+
+## 2. Azure (envio de e-mail)
+
+No App Registration: **API permissions → Microsoft Graph → Application → Mail.Send** e clique em **Grant admin consent**. A caixa `MAIL_SENDER` precisa ser uma caixa real do Exchange/Outlook do tenant.
+
+## 3. Variáveis de ambiente
+
+Copie `.env.example` para `.env.local` (local) e cadastre as mesmas na Vercel (Settings → Environment Variables):
+
+| Variável | O que é |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | URL do projeto Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | chave *anon/publishable* (Settings → API) |
+| `AZURE_TENANT_ID` / `AZURE_CLIENT_ID` / `AZURE_CLIENT_SECRET` | App Registration |
+| `MAIL_SENDER` | caixa que envia os recibos |
+| `MESTRE_EMAIL` | e-mail do Mestre que recebe cópia do recibo |
+
+## 4. Rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm test         # testes das regras
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 5. Deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Importe o repositório na Vercel, cadastre as variáveis e faça o deploy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Regras
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Saldo do mês = R$ 300 − retiradas **aprovadas** cuja *Data do OK* está no mês atual. Volta ao valor cheio todo mês.
+- Pedido acima do saldo é bloqueado (no app e no banco).
+- Aprovação é atômica: duplo clique não aprova nem envia e-mail duas vezes.
+- Se o e-mail falhar, a aprovação vale e aparece "Reenviar recibo" na tela do Mestre.
