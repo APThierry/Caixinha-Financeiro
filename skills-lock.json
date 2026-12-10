@@ -1,0 +1,131 @@
+{
+  "skills": {
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "planetscale-autonomous-execution-mode": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "0190740f3afaa38560de9e51be79647137ad7fad4025f4de1302d8ebeb5f824c",
+      "skillPath": "planetscale-autonomous-execution-mode/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-best-practices-matrix": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "9519215e7d927cf16a8caebf5f250e36f293e2add576ad241014690b7f8d20d3",
+      "skillPath": "planetscale-best-practices-matrix/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-change-gates-and-approval-contract": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "53082ea54e54d0b7110aac26585b6578aa5a5233b06136248963d6a2f9b002dd",
+      "skillPath": "planetscale-change-gates-and-approval-contract/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-codebase-sqlcommenter-instrumentation": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "d7d26256eba7e681b8afc2453b332ef8c13fadec4e187c16e01b1de7ff98a26a",
+      "skillPath": "planetscale-codebase-sqlcommenter-instrumentation/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-customer-report-template": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "8cc2744c899847d716c9b66da9a3d702765b49df8179ca192171a8933c34ff92",
+      "skillPath": "planetscale-customer-report-template/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-mcp-agent-operating-model": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "26ecea8d1612b26cff319a4da555fad2bf991ddfda3632de4f71e5fa211f097f",
+      "skillPath": "planetscale-mcp-agent-operating-model/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-neki-safety-review": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "98deb409ba82f56e99c7c71d68f9fd6389baa125a54dc093e38057cd95c4d1c9",
+      "skillPath": "planetscale-neki-safety-review/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-postgres-safety-review": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "5758472c768f73eeff1a6aa767e9b9ae502f9717daf817734c69ef22075de292",
+      "skillPath": "planetscale-postgres-safety-review/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-pscale-cli-automation": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "bfd22786b300e135d7f1d122e5373d83fcc2c185195062c28762c499857876d1",
+      "skillPath": "planetscale-pscale-cli-automation/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-query-insights-and-tags": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "0efa664655ec9e6d93c0bcb7ad8df6cb0cdafa9e45ebb6e0814c68bc664c30ff",
+      "skillPath": "planetscale-query-insights-and-tags/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-readonly-inventory": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "2597340ac04e9b2ab92a13d0cc3ed4799c289c68c54363bb91934f93fa127e12",
+      "skillPath": "planetscale-readonly-inventory/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-safe-orchestrator": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "34f08ac1c0da43c5a28e6760fd90b810f9fcc7a56d317c83da8058c5db38a263",
+      "skillPath": "planetscale-safe-orchestrator/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-schema-recommendations-agent-loop": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "354bbd86fdbd863c5dc40c70a54162fd06804f94f70aa0a77013fce0b334102b",
+      "skillPath": "planetscale-schema-recommendations-agent-loop/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-traffic-control-recommendations": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "accd4edb43b896d47d2bc84990564e6dce7eb68b55f9e70658ad44cbadac8706",
+      "skillPath": "planetscale-traffic-control-recommendations/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-vitess-safety-review": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "2b6ab0c26cfdd6aed00b03625d69090145f1d106e9b94cd8346679d390e6f716",
+      "skillPath": "planetscale-vitess-safety-review/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "planetscale-webhook-automation-recommendations": {
+      "commit": "9f3dfc9396127f0aa57310d46c0d353490c451f4",
+      "computedHash": "6e0bfdb30eecb0a072f0fe8d70fc320f0c8c30c7d30957091e2bfc01021c54d5",
+      "skillPath": "planetscale-webhook-automation-recommendations/SKILL.md",
+      "source": "planetscale/skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
