@@ -4,11 +4,14 @@ import { buscarSaldos } from "@/lib/saldos";
 import { formatBRL } from "@/lib/caixinha";
 import { Nivel } from "@/components/Nivel";
 import { FormPedido } from "./FormPedido";
+import { buscarPendentes, somaPorCaixinha } from "@/lib/pendentes";
 
 export default async function CaixinhaPage({ params }: PageProps<"/caixinha/[id]">) {
   const { id } = await params;
-  const saldo = (await buscarSaldos()).find((s) => s.caixinha_id === Number(id));
+  const [saldos, pendentes] = await Promise.all([buscarSaldos(), buscarPendentes()]);
+  const saldo = saldos.find((s) => s.caixinha_id === Number(id));
   if (!saldo) notFound();
+  const reservado = somaPorCaixinha(pendentes).get(saldo.nome) ?? 0;
   return (
     <main className="grid gap-6 px-6 py-8 md:grid-cols-[1fr_1.4fr]">
       <div className="space-y-4">
@@ -18,8 +21,11 @@ export default async function CaixinhaPage({ params }: PageProps<"/caixinha/[id]
           <div>
             <div className="text-5xl font-extrabold tracking-tight">{formatBRL(saldo.disponivel)}</div>
             <div className="text-sm text-white/70">disponível neste mês</div>
+            {reservado > 0 && (
+              <div className="mt-1 text-sm font-semibold text-[#f3d9a4]">(− {formatBRL(reservado)} aguardando aprovação)</div>
+            )}
           </div>
-          <Nivel disponivel={saldo.disponivel} total={saldo.valor_mensal} />
+          <Nivel disponivel={saldo.disponivel} total={saldo.valor_mensal} pendente={reservado} />
           <div className="text-sm text-white/70">
             Já retirado: {formatBRL(saldo.gasto_mes)} de {formatBRL(saldo.valor_mensal)}
           </div>

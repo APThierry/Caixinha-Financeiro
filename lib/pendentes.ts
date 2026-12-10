@@ -8,3 +8,10 @@ export async function buscarPendentes(): Promise<Pendente[]> {
   if (error) throw new Error(error.message);
   return (data ?? []).map((p: Pendente) => ({ ...p, valor: Number(p.valor) }));
 }
+
+/** Soma dos valores aguardando aprovação, por nome de caixinha. */
+export function somaPorCaixinha(itens: Pendente[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const p of itens) m.set(p.caixinha, (m.get(p.caixinha) ?? 0) + p.valor);
+  return m;
+}

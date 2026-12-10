@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { buscarSaldos } from "@/lib/saldos";
-import { buscarPendentes } from "@/lib/pendentes";
+import { buscarPendentes, somaPorCaixinha } from "@/lib/pendentes";
+import { ValorPendente } from "@/components/ValorPendente";
 import { formatBRL } from "@/lib/caixinha";
 import { Nivel } from "@/components/Nivel";
 import { ListaPendentes } from "@/components/ListaPendentes";
@@ -8,6 +9,7 @@ import { getPapel } from "@/lib/auth";
 
 export default async function Home() {
   const [saldos, pendentes, papel] = await Promise.all([buscarSaldos(), buscarPendentes(), getPapel()]);
+  const reservado = somaPorCaixinha(pendentes);
   const mes = new Date().toLocaleDateString("pt-BR", { month: "long", timeZone: "America/Sao_Paulo" });
   return (
     <main className="space-y-10 px-6 py-8">
@@ -28,8 +30,9 @@ export default async function Home() {
               <div>
                 <div className="text-4xl font-extrabold tracking-tight">{formatBRL(s.disponivel)}</div>
                 <div className="text-sm text-tinta-suave">disponível de {formatBRL(s.valor_mensal)}</div>
+                <ValorPendente valor={reservado.get(s.nome) ?? 0} className="mt-1" />
               </div>
-              <Nivel disponivel={s.disponivel} total={s.valor_mensal} />
+              <Nivel disponivel={s.disponivel} total={s.valor_mensal} pendente={reservado.get(s.nome) ?? 0} />
             </Link>
           ))}
         </div>
