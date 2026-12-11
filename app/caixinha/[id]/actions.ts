@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { buscarSaldos } from "@/lib/saldos";
+import { buscarPendentes, somaPorCaixinha } from "@/lib/pendentes";
 import { validarSolicitacao } from "@/lib/caixinha";
 
 export type Estado = { ok: boolean; erro?: string } | null;
@@ -15,9 +16,12 @@ export async function criarSolicitacao(_: Estado, form: FormData): Promise<Estad
     nome: String(form.get("nome") ?? ""),
     email: String(form.get("email") ?? ""),
   };
-  const saldo = (await buscarSaldos()).find((s) => s.caixinha_id === caixinhaId);
+  const [saldos, pendentes] = await Promise.all([buscarSaldos(), buscarPendentes()]);
+  const saldo = saldos.find((s) => s.caixinha_id === caixinhaId);
   if (!saldo) return { ok: false, erro: "Caixinha não encontrada" };
-  const v = validarSolicitacao(dados, saldo.disponivel);
+  // Livre = saldo menos o que já está aguardando aprovação
+  const livre = saldo.disponivel - (somaPorCaixinha(pendentes).get(saldo.nome) ?? 0);
+  const v = validarSolicitacao(dados, livre);
   if (!v.ok) return { ok: false, erro: v.erro };
 
   const supabase = await createClient();

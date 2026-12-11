@@ -34,7 +34,18 @@ export default async function CaixinhaPage({ params }: PageProps<"/caixinha/[id]
       </div>
       <div className="card">
         <h2 className="mb-5 text-xl font-bold">Pedir retirada</h2>
-        <FormPedido caixinhaId={saldo.caixinha_id} nome={saldo.nome} />
+        {saldo.disponivel - reservado <= 0 ? (
+          <div className="space-y-4">
+            <p className="erro">
+              Esta caixinha está sem saldo disponível
+              {reservado > 0 ? " (o que resta já está reservado em pedidos aguardando aprovação)" : ""}. Não é possível pedir
+              retirada agora.
+            </p>
+            <Link href="/" className="btn-sec">Voltar às caixinhas</Link>
+          </div>
+        ) : (
+          <FormPedido caixinhaId={saldo.caixinha_id} nome={saldo.nome} />
+        )}
       </div>
     </main>
   );

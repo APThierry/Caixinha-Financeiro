@@ -30,6 +30,7 @@ export function formatBRL(v: number): string {
 }
 
 export function validarSolicitacao(d: DadosSolicitacao, disponivel: number): ResultadoValidacao {
+  if (disponivel <= 0) return { ok: false, erro: "Esta caixinha está sem saldo disponível" };
   const valor = parseValor(d.valor);
   if (valor === null) return { ok: false, erro: "Informe um valor válido maior que zero" };
   if (!d.motivo?.trim()) return { ok: false, erro: "Informe o motivo da retirada" };

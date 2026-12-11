@@ -1,11 +1,8 @@
-import Link from "next/link";
 import { buscarSaldos } from "@/lib/saldos";
 import { buscarPendentes, somaPorCaixinha } from "@/lib/pendentes";
-import { ValorPendente } from "@/components/ValorPendente";
-import { formatBRL } from "@/lib/caixinha";
-import { Nivel } from "@/components/Nivel";
-import { ListaPendentes } from "@/components/ListaPendentes";
 import { getPapel } from "@/lib/auth";
+import { CardCaixinha } from "@/components/CardCaixinha";
+import { ListaPendentes } from "@/components/ListaPendentes";
 
 export default async function Home() {
   const [saldos, pendentes, papel] = await Promise.all([buscarSaldos(), buscarPendentes(), getPapel()]);
@@ -18,25 +15,7 @@ export default async function Home() {
         <p className="mt-1 text-tinta-suave">Saldo de {mes}.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {saldos.map((s) => (
-            <Link
-              key={s.caixinha_id}
-              href={`/caixinha/${s.caixinha_id}`}
-              className="card group flex flex-col gap-4 transition hover:border-tinta focus-visible:ring-4 focus-visible:ring-tinta/15"
-            >
-              <div className="flex items-baseline justify-between">
-                <span className="text-xl font-bold">{s.nome}</span>
-                <span className="text-sm text-tinta-suave group-hover:text-tinta">Pedir retirada</span>
-              </div>
-              <div>
-                <div className="text-4xl font-extrabold tracking-tight">{formatBRL(s.disponivel)}</div>
-                <div className="text-sm text-tinta-suave">
-                  disponível de {formatBRL(s.valor_mensal + s.entradas_mes)}
-                  {s.entradas_mes > 0 && <span className="font-semibold text-dinheiro"> (+ {formatBRL(s.entradas_mes)} inserido)</span>}
-                </div>
-                <ValorPendente valor={reservado.get(s.nome) ?? 0} className="mt-1" />
-              </div>
-              <Nivel disponivel={s.disponivel} total={s.valor_mensal + s.entradas_mes} pendente={reservado.get(s.nome) ?? 0} />
-            </Link>
+            <CardCaixinha key={s.caixinha_id} s={s} pendente={reservado.get(s.nome) ?? 0} />
           ))}
         </div>
       </section>

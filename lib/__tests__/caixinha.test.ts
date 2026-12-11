@@ -38,3 +38,9 @@ test("mesmoMes", () => {
   expect(mesmoMes("2026-12-01", hoje)).toBe(true);
   expect(mesmoMes("2025-12-15", hoje)).toBe(false);
 });
+
+test("caixinha sem saldo recusa qualquer retirada", () => {
+  const d = { caixinhaId: 1, valor: "10", motivo: "m", nome: "n", email: "a@x.com" };
+  expect(validarSolicitacao(d, 0)).toEqual({ ok: false, erro: "Esta caixinha está sem saldo disponível" });
+  expect(validarSolicitacao(d, -5)).toEqual({ ok: false, erro: "Esta caixinha está sem saldo disponível" });
+});
