@@ -29,7 +29,7 @@ export function FormInsercao({ caixinhas, email, hoje }: { caixinhas: Opcao[]; e
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="label">Valor a inserir (R$)</span>
+          <span className="label">Valor do troco (R$)</span>
           <input name="valor" inputMode="decimal" placeholder="0,00" required className="input" />
         </label>
         <label className="block">
@@ -52,7 +52,7 @@ export function FormInsercao({ caixinhas, email, hoje }: { caixinhas: Opcao[]; e
         </label>
       </div>
       {r && !r.ok && <p className="erro">{r.msg}</p>}
-      <button disabled={pending} className="btn-verde">{pending ? "Inserindo..." : "Inserir valor"}</button>
+      <button disabled={pending} className="btn-verde">{pending ? "Inserindo..." : "Inserir troco"}</button>
     </form>
   );
 }
