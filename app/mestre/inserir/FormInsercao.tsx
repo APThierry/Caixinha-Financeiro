@@ -9,7 +9,7 @@ export function FormInsercao({ caixinhas, email, hoje }: { caixinhas: Opcao[]; e
   const [r, action, pending] = useActionState<EstadoInsercao, FormData>(inserirValor, null);
   if (r?.ok) {
     return (
-      <div className="card max-w-xl space-y-4">
+      <div className="max-w-xl space-y-4">
         <p className="ok">{r.msg}</p>
         <div className="flex gap-3">
           <button type="button" onClick={() => location.reload()} className="btn-sec">Inserir outro valor</button>
@@ -19,7 +19,7 @@ export function FormInsercao({ caixinhas, email, hoje }: { caixinhas: Opcao[]; e
     );
   }
   return (
-    <form action={action} className="card max-w-xl space-y-4">
+    <form action={action} className="max-w-xl space-y-4">
       <label className="block">
         <span className="label">Caixinha</span>
         <select name="caixinhaId" required className="input" defaultValue="">

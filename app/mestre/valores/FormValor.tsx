@@ -5,7 +5,7 @@ import { definirValor, type EstadoValor } from "./actions";
 export function FormValor({ id, nome, atual }: { id: number; nome: string; atual: string }) {
   const [r, action, pending] = useActionState<EstadoValor, FormData>(definirValor, null);
   return (
-    <form action={action} className="card space-y-3">
+    <form action={action} className="space-y-3 rounded-xl border border-linha p-4">
       <input type="hidden" name="id" value={id} />
       <label className="block">
         <span className="label">{nome} — valor por mês (R$)</span>
